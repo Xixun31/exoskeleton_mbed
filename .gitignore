@@ -7,6 +7,9 @@ BUILD/
 *.o
 *.d
 
+# PlatformIO
+.pio/
+
 # IDE and editor files
 .vscode/
 .idea/

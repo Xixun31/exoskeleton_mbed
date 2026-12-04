@@ -1,6 +1,19 @@
 # Exoskeleton Mbed Project
 
-這個項目使用 Mbed OS 開發外骨骼系統，包含多個模塊如藍牙、編碼器、IMU 等。
+這個項目使用 Mbed OS 開發外骨骼系統（NUCLEO-F446RE），包含藍牙、編碼器、IMU、足底感測器等模組。
+
+## 目錄結構
+
+```
+exoskeleton_mbed/
+├── final/                  # 最後版本：實際量測使用的韌體
+│   ├── enc_imu_sd_logger/  # STM32 主紀錄器 (encoder + IMU + 足底 → microSD)
+│   └── esp32_foot_bridge/  # ESP32 足底感測器 BLE → UART 橋接 (PlatformIO / Arduino)
+├── tests/                  # 開發過程的單元測試與實驗韌體
+├── docs/                   # 工作紀錄 (WORKLOG_*.md) 與指令小抄 (tip.md)
+├── mbed-os/                # 共用的 Mbed OS 原始碼，各專案以 mbed-os 符號連結指向這裡
+└── platformio.ini          # 用 src_dir 選擇要編譯的專案
+```
 
 ## 要求
 
@@ -13,18 +26,19 @@
 
 ## 安裝與設置
 
-1. **確保 `mbed-os` 目錄存在**（位於 `/home/xixun/project/mbed/mbed-os`）。
+1. **確保 `mbed-os` 目錄存在**（位於 repo 根目錄 `mbed-os/`）。
 2. **在專案目錄中創建 `mbed-os` 的符號連結**：
    ```bash
-   ln -s ../mbed-os .
+   ln -s ../../mbed-os .
    ```
-3. **複製必要設定檔與描述檔**：
+   （專案都放在 `final/` 或 `tests/` 底下，所以是往上兩層。）
+3. **新專案要複製設定檔與描述檔**：
    ```bash
-   cp ../imu_uart/mbed_app.json .
-   cp ../imu_uart/.mbed .
+   cp ../../tests/imu_uart/mbed_app.json .
+   cp ../../tests/imu_uart/.mbed .
    ```
 4. **疑難排解 (解決 Library 衝突與編譯錯誤)**：
-   為了避免 Mbed CLI 掃描到 `mbed-os` 內部的測試與模擬器目錄而發生編譯衝突，必須在 `mbed-os` 根目錄下放置 `.mbedignore` 檔案。專案內已設定好全域的 [mbed-os/.mbedignore](file:///home/xixun/project/mbed/mbed-os/.mbedignore)。
+   為了避免 Mbed CLI 掃描到 `mbed-os` 內部的測試與模擬器目錄而發生編譯衝突，必須在 `mbed-os` 根目錄下放置 `.mbedignore` 檔案。專案內已設定好全域的 `mbed-os/.mbedignore`。
 
 ---
 
@@ -99,22 +113,44 @@ cp ./BUILD/NUCLEO_F446RE/GCC_ARM/*.bin /media/xixun/NOD_F446RE/ && sync
 
 ## PlatformIO 編譯燒錄說明
 
-由於本工作區包含多個實驗專案，若要使用 PlatformIO 進行特定的專案編譯與燒錄，請務必先修改最外層的 [platformio.ini](file:///home/xixun/project/mbed/platformio.ini) 設定檔。
+由於本工作區包含多個實驗專案，若要使用 PlatformIO 進行特定的專案編譯與燒錄，請務必先修改最外層的 `platformio.ini` 設定檔。
 
-請將設定檔中的 `src_dir` 修改為 **您想要編譯與燒錄的資料夾名稱**（例如：`src_dir = Test_NUCLEO_F446RE`）。修改完成並存檔後，再按下 PlatformIO 的編譯或上傳（Upload）按鈕。
+請將設定檔中的 `src_dir` 修改為 **您想要編譯與燒錄的資料夾名稱**（例如：`src_dir = final/enc_imu_sd_logger` 或 `src_dir = tests/nucleo_blink`）。修改完成並存檔後，再按下 PlatformIO 的編譯或上傳（Upload）按鈕。
 
 ---
 
 ## 模塊說明
 
-- [bluetooth/](file:///home/xixun/project/mbed/bluetooth): 藍牙通信模組。
-- [encoder/](file:///home/xixun/project/mbed/encoder): 編碼器模組。
-- [flex_sensor/](file:///home/xixun/project/mbed/flex_sensor): 彎曲感測器模組。
-- [IMU/](file:///home/xixun/project/mbed/IMU): 整合了單 SPI IMU 與編碼器的主專案。
-- [imu_uart/](file:///home/xixun/project/mbed/imu_uart): 讀取單 UART IMU 數據專案。
-- [imu_dual_uart/](file:///home/xixun/project/mbed/imu_dual_uart): 讀取雙 UART IMU 數據專案（中斷回呼設計）。
-- [imu_spi/](file:///home/xixun/project/mbed/imu_spi) / [imu2spi/](file:///home/xixun/project/mbed/imu2spi): 讀取單 SPI IMU 數據專案。
-- [enc_imu_sd_logger/](file:///home/xixun/project/mbed/enc_imu_sd_logger): 2 顆串接 AS5145 + 1 顆 SPI IMU，100Hz 同步讀取並存到 microSD（三組 SPI），可接電源獨立紀錄。接線與操作見 [操作手冊](file:///home/xixun/project/mbed/enc_imu_sd_logger/README.md)。
-- [encoder_chain_test/](file:///home/xixun/project/mbed/encoder_chain_test): AS5145 串接 (daisy chain) 測試與除錯工具（原始位元、靜止統計、MISO 上拉、CS 固定供電表量測）。
-- [mbed-os5-passive/](file:///home/xixun/project/mbed/mbed-os5-passive): 被動模式下的 Mbed OS 5。
-- [Test_NUCLEO_F446RE/](file:///home/xixun/project/mbed/Test_NUCLEO_F446RE): 基礎硬體測試專案。
+### final/ — 最後版本
+
+**配線表與配線圖：[final/WIRING.md](final/WIRING.md)**（[wiring.svg](final/wiring.svg)）
+
+| 資料夾 | 說明 |
+|---|---|
+| `final/enc_imu_sd_logger/` | 2 顆串接 AS5145 + 1 顆 SPI IMU + 2 顆 UART IMU + 左右腳足底感測器，100 Hz 同步讀取並存到 microSD。接線與操作見 [README](final/enc_imu_sd_logger/README.md)、[FLOW](final/enc_imu_sd_logger/FLOW.md)；`tools/` 內有時間對齊檢查與格式轉換的 Python 腳本。 |
+| `final/esp32_foot_bridge/` | ESP32 以 BLE 連左右腳足底感測器，透過 UART (GPIO17 → PA10) 轉送給紀錄器。用 PlatformIO 開此資料夾編譯 (`env:esp32dev`)。 |
+
+### tests/ — 測試與實驗
+
+| 資料夾 | 說明 | 舊名 |
+|---|---|---|
+| `nucleo_blink/` | 基礎硬體測試 (LED、序列埠) | `Test_NUCLEO_F446RE` |
+| `bluetooth/` | 藍牙 UART 通信 | |
+| `bt05_delay/` | BT05 藍牙延遲量測 | `Record_bt05_bluetooth_delay` |
+| `encoder/` | 單顆 AS5145 編碼器讀取 | |
+| `encoder_chain_test/` | AS5145 串接 (daisy chain) 測試與除錯 | |
+| `encoder_speed_test/` | 編碼器 SPI 最高讀取頻率測試 | |
+| `flex_sensor/` | 彎曲感測器 (類比輸入) | |
+| `foot_sensor_uart/` | 足底感測器經 ESP32 UART 讀取 + COP 計算 (紀錄器前身) | `Foot_sensor` |
+| `hx711/` | HX711 荷重元讀取 | `Test_HX711` |
+| `imu_uart/` | 單顆 UART IMU | |
+| `imu_dual_uart/` | 雙 UART IMU（中斷回呼） | |
+| `imu_dual_uart_100hz/` | 雙 UART IMU 100 Hz + checksum / 掉包統計 / 鮑率掃描 | `imu_uart_dual_100hz` |
+| `imu_spi/` | 單顆 SPI IMU | |
+| `imu_dual_spi/` | 雙 SPI IMU (SPI2 + SPI3) | `imu2spi` |
+| `imu_spi_test/` | 逐顆 SPI IMU 測試 | |
+| `imu_encoder_bt/` | SPI IMU + 編碼器 + 藍牙整合（**Mbed OS 5**，需用 `mbed-os.lib` 指定的版本編譯） | `IMU` |
+| `mbed_os5_passive/` | 被動模式版本（**Mbed OS 5**，需用 `mbed-os.lib` 指定的版本編譯） | `mbed-os5-passive` |
+| `imu_freq_response/` | IMU vs 絕對編碼器頻率響應 | |
+| `motor_control/` | 馬達控制 (sine / feedback) | |
+| `multi_imu_sync/` | 最多 5 顆 SPI IMU + encoder 同步讀取檢查 | |
