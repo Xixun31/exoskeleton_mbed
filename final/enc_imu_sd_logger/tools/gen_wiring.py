@@ -18,8 +18,8 @@ DEVICES = {
     "enc":  ("#2563eb", "Encoder ×2 (AS5145 串接)", "SPI1"),
     "imu":  ("#ea580c", "SPI IMU (Xsens MTi)", "SPI2"),
     "sd":   ("#16a34a", "microSD 模組", "SPI3"),
-    "imuA": ("#0d9488", "UART IMU A (小腿 左)", "USART3 921600"),
-    "imuB": ("#c026d3", "UART IMU B (小腿 右)", "UART4 921600"),
+    "imuA": ("#0d9488", "UART IMU A (小腿 左)", "USART3 115200"),
+    "imuB": ("#c026d3", "UART IMU B (小腿 右)", "UART4 115200"),
     "foot": ("#7c3aed", "足底 ESP32 橋接", "USART1 115200"),
     "pwr":  ("#dc2626", "電源", ""),
     "gnd":  ("#334155", "GND", ""),
@@ -157,7 +157,7 @@ WIRES = {
 NOTES = [
     "Encoder 串接：encoder1 板 P1 ↔ encoder2 板 P2 反接 (P1 第 n 腳 ↔ P2 第 6−n 腳)；encoder2 板 P1-4 (PROG) 接 GND。",
     "MISO 直接接到的那顆是 encoder1。編碼器板是 3.3V 設計，不可接 5V。",
-    "UART IMU 兩顆都是 921600 baud (main.cpp UIMU_BAUD)，用 MT Manager 設定；輸出要開 Euler、Acceleration、Rate of Turn。",
+    "UART IMU 兩顆都是 115200 baud (main.cpp UIMU_BAUD)，用 MT Manager 設定；輸出要開 Euler、Acceleration、Rate of Turn。",
     "ESP32 燒 final/esp32_foot_bridge (SEND_TIMESTAMP = true)，用 BLE 連左右腳足底感測器 (NB-FF2405103703 左 / NB-FF240510831F 右)。",
     "電源：行動電源接 ST-LINK USB (不亮就短路 JP1)；或 5V 接 CN7-6 E5V / 7~12V 接 CN7-24 VIN，JP5 改到 E5V。不要從 CN7-18 灌電。",
 ]
@@ -317,7 +317,7 @@ def svg():
     tips = [
         "UART：IMU TX → MCU RX 交叉接",
         "接反時完全收不到資料",
-        "UART IMU 兩顆 921600 baud",
+        "UART IMU 兩顆 115200 baud",
         "IMU 的 UART 必須 3.3V TTL",
         "SPI IMU MISO 在 CN10-28，",
         "  旁邊 CN10-27 是 encoder",

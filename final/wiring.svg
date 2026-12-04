@@ -298,7 +298,7 @@
 <rect x="40" y="314" width="430" height="32" rx="10" fill="#c026d3"/>
 <rect x="40" y="334" width="430" height="12" fill="#c026d3"/>
 <text x="52" y="336" font-size="15" font-weight="700" fill="#ffffff">UART IMU B (小腿 右)</text>
-<text x="458" y="336" text-anchor="end" font-size="12" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">UART4 921600</text>
+<text x="458" y="336" text-anchor="end" font-size="12" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">UART4 115200</text>
 <text x="52" y="366" font-size="12" fill="#0f172a">IMU TX</text>
 <text x="242.1" y="366" font-size="12" font-family="SF Mono, Menlo, Consolas, monospace" fill="#334155">PA_1 (RX)</text>
 <text x="458" y="366" text-anchor="end" font-size="12" font-family="SF Mono, Menlo, Consolas, monospace" font-weight="700" fill="#c026d3">CN7-30</text>
@@ -365,7 +365,7 @@
 <rect x="1530" y="518" width="430" height="32" rx="10" fill="#0d9488"/>
 <rect x="1530" y="538" width="430" height="12" fill="#0d9488"/>
 <text x="1542" y="540" font-size="15" font-weight="700" fill="#ffffff">UART IMU A (小腿 左)</text>
-<text x="1948" y="540" text-anchor="end" font-size="12" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">USART3 921600</text>
+<text x="1948" y="540" text-anchor="end" font-size="12" fill="#ffffff" font-family="SF Mono, Menlo, Consolas, monospace">USART3 115200</text>
 <text x="1542" y="570" font-size="12" fill="#0f172a">IMU TX</text>
 <text x="1732.1" y="570" font-size="12" font-family="SF Mono, Menlo, Consolas, monospace" fill="#334155">PC_5 (RX)</text>
 <text x="1948" y="570" text-anchor="end" font-size="12" font-family="SF Mono, Menlo, Consolas, monospace" font-weight="700" fill="#0d9488">CN10-6</text>
@@ -394,7 +394,7 @@
 <text x="1948" y="774" text-anchor="end" font-size="12" font-family="SF Mono, Menlo, Consolas, monospace" font-weight="700" fill="#7c3aed">—</text>
 <line x1="40" y1="680" x2="1960" y2="680" stroke="#e2e8f0" stroke-width="2"/>
 <text x="560" y="710" font-size="16" font-weight="700" fill="#2563eb">Encoder 串接 (daisy chain)</text>
-<defs><marker id="ah16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker><marker id="ah94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker><marker id="ah0d9488" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker><marker id="ahdc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ah2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ahc026d3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c026d3"/></marker><marker id="ah475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahea580c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker><marker id="ah334155" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="ah7c3aed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<defs><marker id="ah16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker><marker id="ahea580c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker><marker id="ah2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ah0d9488" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker><marker id="ah334155" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="ahdc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ahc026d3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c026d3"/></marker><marker id="ah94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker><marker id="ah475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ah7c3aed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
 <rect x="560" y="730" width="150" height="60" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
 <text x="635.0" y="754.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">NUCLEO SPI1</text>
 <text x="635.0" y="774.0" text-anchor="middle" font-size="11" fill="#475569">SCK · MISO · CS</text>
@@ -434,7 +434,7 @@
 <text x="40" y="710" font-size="16" font-weight="700" fill="#0f172a">注意</text>
 <text x="40" y="738" font-size="12.5" fill="#334155">• UART：IMU TX → MCU RX 交叉接</text>
 <text x="40" y="759" font-size="12.5" fill="#334155">• 接反時完全收不到資料</text>
-<text x="40" y="780" font-size="12.5" fill="#334155">• UART IMU 兩顆 921600 baud</text>
+<text x="40" y="780" font-size="12.5" fill="#334155">• UART IMU 兩顆 115200 baud</text>
 <text x="40" y="801" font-size="12.5" fill="#334155">• IMU 的 UART 必須 3.3V TTL</text>
 <text x="40" y="822" font-size="12.5" fill="#334155">• SPI IMU MISO 在 CN10-28，</text>
 <text x="52" y="843" font-size="12.5" fill="#334155">旁邊 CN10-27 是 encoder</text>

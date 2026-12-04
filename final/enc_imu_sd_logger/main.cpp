@@ -33,8 +33,8 @@
 //  [足底感測器 ESP32, USART1 115200]
 //   ESP32 GPIO17 (TX) → PA_10 (RX) CN10-33     ESP32 GND → GND (CN10-9 / CN7-19 等，一定要共地)
 //   PA_9 (TX) CN10-21 保留不接
-//  [UART IMU A, USART3 921600]  IMU TX → PC_5 (RX) CN10-6    IMU RX ← PB_10 (TX) CN10-25
-//  [UART IMU B, UART4  921600]  IMU TX → PA_1 (RX) CN7-30    IMU RX ← PA_0  (TX) CN7-28
+//  [UART IMU A, USART3 115200]  IMU TX → PC_5 (RX) CN10-6    IMU RX ← PB_10 (TX) CN10-25
+//  [UART IMU B, UART4  115200]  IMU TX → PA_1 (RX) CN7-30    IMU RX ← PA_0  (TX) CN7-28
 //   兩顆 IMU 的 GND 都要接板子 GND；鮑率要跟 IMU 設定一樣 (UIMU_BAUD)，不知道可用 tests/imu_dual_uart_100hz 的 's' 掃描
 //  電源：3V3 CN7-16、5V CN7-18、GND CN7-8 / CN7-19 / CN7-20 / CN10-9 / CN10-20
 //
